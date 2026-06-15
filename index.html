@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>SHOPCELL · SIMs & Electronics</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fc;
+            color: #0a1c2c;
+            line-height: 1.4;
+        }
+
+        /* smooth scroll & selection */
+        ::selection {
+            background: #cbe4fe;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        /* header — minimal brand */
+        .site-header {
+            padding: 32px 0 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            margin-bottom: 16px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .logo h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0b3954, #1b6b87);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            color: #5c6f87;
+            font-weight: 500;
+            margin-left: 8px;
+        }
+        .tagline {
+            color: #5c6f87;
+            font-weight: 500;
+            font-size: 0.85rem;
+            background: #eef2f9;
+            padding: 6px 14px;
+            border-radius: 40px;
+        }
+
+        /* section headers */
+        .section-head {
+            margin: 48px 0 28px 0;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #e2edf7;
+            padding-bottom: 12px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #153e54;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            font-size: 0.85rem;
+            color: #5d7a92;
+            font-weight: 500;
+        }
+
+        /* product grid — beautiful cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin: 16px 0 56px;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.01);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -12px rgba(0, 32, 64, 0.18), 0 0 0 1px rgba(59, 130, 246, 0.2);
+        }
+
+        /* image container with soft gradient */
+        .product-media {
+            background: linear-gradient(145deg, #f8fafd, #eef3fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 36px 20px;
+            position: relative;
+            transition: background 0.2s;
+        }
+        .product-media i {
+            font-size: 4rem;
+            color: #1a5d7a;
+            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.08));
+            transition: transform 0.2s ease;
+        }
+        .product-card:hover .product-media i {
+            transform: scale(1.02);
+        }
+        .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(8px);
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #1c4e6c;
+            letter-spacing: 0.3px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .product-details {
+            padding: 20px 20px 26px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 8px;
+            color: #0e2c3b;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: #506277;
+            line-height: 1.5;
+            margin: 8px 0 16px;
+        }
+        .price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-top: auto;
+            margin-bottom: 20px;
+        }
+        .price-amount {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #166b8f;
+        }
+        .price-unit {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #6883a0;
+        }
+
+        /* Telegram button — clean & elegant */
+        .telegram-inquiry {
+            background: #1c6c8c;
+            border: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            background: linear-gradient(100deg, #1f6d8e, #155a78);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+        .telegram-inquiry i {
+            font-size: 1.1rem;
+        }
+        .telegram-inquiry:hover {
+            background: linear-gradient(100deg, #2c7fa3, #1d6787);
+            transform: scale(0.97);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+        }
+
+        /* footer minimal */
+        .site-footer {
+            background: #eef2f8;
+            margin-top: 60px;
+            padding: 28px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #4a627a;
+            border-radius: 2rem 2rem 0 0;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 0 20px;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .logo h1 {
+                font-size: 1.6rem;
+            }
+            .product-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="site-header">
+        <div class="logo-area">
+            <div class="logo">
+                <h1>⚡ CELL&GEAR</h1>
+                <span>eSIM | 5G | smart devices</span>
+            </div>
+            <div class="tagline">
+                <i class="fas fa-bolt"></i> instant connectivity
+            </div>
+        </div>
+    </header>
+
+    <!-- SIM section -->
+    <div class="section-head">
+        <div class="section-title"><i class="fas fa-sim-card"></i> SIM & eSIM</div>
+        <div class="section-sub">global data · instant activation</div>
+    </div>
+    <div class="products-grid" id="simGrid"></div>
+
+    <!-- Electronics section -->
+    <div class="section-head">
+        <div class="section-title"><i class="fas fa-microchip"></i> Electronics</div>
+        <div class="section-sub">premium gadgets & gear</div>
+    </div>
+    <div class="products-grid" id="electronicsGrid"></div>
+</div>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2025 CELL&GEAR — premium SIM cards & electronics</p>
+    </div>
+</footer>
+
+<script>
+    // ==============================================================
+    // 🔧 TELEGRAM CONFIGURATION (ONLY PLACE TO EDIT)
+    // Replace 'your_telegram_username' with your actual Telegram username (without @)
+    // Example: const TELEGRAM_HANDLE = "SIMShopOfficial";
+    // ==============================================================
+    const TELEGRAM_HANDLE = "@mahfuzahmed001";   // <-- CHANGE THIS
+    
+    // ========== PRODUCT DATABASE (NO EXTERNAL DB) ==========
+    const simProducts = [
+        {
+            name: "Unlimited Global eSIM",
+            price: 29.99,
+            desc: "30-day high-speed data in 80+ countries. No roaming fees, instant QR code delivery.",
+            icon: "fas fa-globe-asia",
+            category: "eSIM · Global"
+        },
+        {
+            name: "5G Ultra SIM 150GB",
+            price: 39.99,
+            desc: "Physical SIM + 5G speeds, 150GB data, unlimited calls & SMS (30 days).",
+            icon: "fas fa-tower-cell",
+            category: "5G SIM"
+        },
+        {
+            name: "TravelSIM Asia+Europe",
+            price: 24.99,
+            desc: "10GB data, 28 days across 42 countries. Dual SIM compatible, pre-activated.",
+            icon: "fas fa-passport",
+            category: "Travel SIM"
+        },
+        {
+            name: "eSIM Japan/Korea 20GB",
+            price: 18.99,
+            desc: "20GB high-speed / 15 days ideal for tourists, instant email delivery.",
+            icon: "fas fa-wifi",
+            category: "eSIM · Asia"
+        },
+        {
+            name: "Unlimited+ Intl eSIM",
+            price: 44.99,
+            desc: "Unlimited data + 500 intl minutes, valid 30 days. Seamless setup.",
+            icon: "fas fa-charging-station",
+            category: "Premium eSIM"
+        }
+    ];
+
+    const electronicsProducts = [
+        {
+            name: "Aurora Pro Earbuds",
+            price: 49.99,
+            desc: "Active Noise Cancelling, 32h battery, Bluetooth 5.3, low latency mode.",
+            icon: "fas fa-headphones",
+            category: "Audio"
+        },
+        {
+            name: "PowerCore 20000mAh",
+            price: 39.99,
+            desc: "Fast PD + QC 3.0, dual output, LED digital display, charges laptops.",
+            icon: "fas fa-battery-full",
+            category: "Charging"
+        },
+        {
+            name: "Magnetic Dash Cam 2K",
+            price: 59.99,
+            desc: "2K recording, supercapacitor, magnetic wireless charging mount.",
+            icon: "fas fa-video",
+            category: "Dash Cam"
+        },
+        {
+            name: "Smart LED Strip 5m",
+            price: 27.99,
+            desc: "WiFi + app control, 16M colors, music sync, works with Alexa/Google.",
+            icon: "fas fa-lightbulb",
+            category: "Smart Home"
+        },
+        {
+            name: "UltraLink 4K Stream Stick",
+            price: 54.99,
+            desc: "4K HDR, voice remote, 8GB storage, dual-band WiFi.",
+            icon: "fas fa-tv",
+            category: "Streaming"
+        },
+        {
+            name: "Magnetic Wireless Bank",
+            price: 32.99,
+            desc: "MagSafe compatible, 10000mAh, 15W fast charge, integrated stand.",
+            icon: "fas fa-magnet",
+            category: "Accessory"
+        }
+    ];
+
+    // Helper: escape HTML (safe)
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // Function to build product card DOM
+    function createProductCard(product) {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        // store data for telegram message
+        card.setAttribute('data-name', product.name);
+        card.setAttribute('data-price', product.price);
+        
+        // icon HTML
+        const iconHtml = `<i class="${product.icon}"></i>`;
+        
+        card.innerHTML = `
+            <div class="product-media">
+                ${iconHtml}
+                <span class="badge">${escapeHtml(product.category)}</span>
+            </div>
+            <div class="product-details">
+                <div class="product-title">${escapeHtml(product.name)}</div>
+                <div class="product-desc">${escapeHtml(product.desc)}</div>
+                <div class="price">
+                    <span class="price-amount">$${product.price.toFixed(2)}</span>
+                    <span class="price-unit">USD</span>
+                </div>
+                <button class="telegram-inquiry"><i class="fab fa-telegram-plane"></i> Inquire on Telegram</button>
+            </div>
+        `;
+        return card;
+    }
+
+    // Telegram message sender (deep link with prefilled product info)
+    function sendTelegramInquiry(productName, productPrice) {
+        // Check if user forgot to replace placeholder
+        if (TELEGRAM_HANDLE === "your_telegram_username" || TELEGRAM_HANDLE.trim() === "") {
+            alert("⚠️ Telegram configuration: please set your actual Telegram username inside the code.\n\nFind the line: const TELEGRAM_HANDLE = 'your_telegram_username'; and replace it with your @username (without @).");
+            return false;
+        }
+        
+        // Create professional message
+        const msg = `🛒 *Product Inquiry*%0A%0A📦 *Item:* ${productName}%0A💰 *Price:* $${productPrice} USD%0A%0A👋 Hello, I'm interested in this product. Could you provide availability, shipping options, and payment details? Thank you!`;
+        
+        // Deep link for Telegram app (mobile/desktop)
+        const deepLink = `tg://resolve?domain=${encodeURIComponent(TELEGRAM_HANDLE)}&text=${msg}`;
+        // Fallback web link
+        const fallback = `https://t.me/${encodeURIComponent(TELEGRAM_HANDLE)}?text=${msg}`;
+        
+        const tgWindow = window.open(deepLink, '_blank');
+        // If deep link fails (browser restriction) open fallback
+        if (!tgWindow || tgWindow.closed) {
+            window.open(fallback, '_blank');
+        }
+        return true;
+    }
+
+    // Render all products into grids
+    function renderAllProducts() {
+        const simContainer = document.getElementById('simGrid');
+        const elecContainer = document.getElementById('electronicsGrid');
+        
+        if (!simContainer || !elecContainer) return;
+        
+        simContainer.innerHTML = '';
+        elecContainer.innerHTML = '';
+        
+        simProducts.forEach(prod => {
+            simContainer.appendChild(createProductCard(prod));
+        });
+        
+        electronicsProducts.forEach(prod => {
+            elecContainer.appendChild(createProductCard(prod));
+        });
+        
+        // Attach event listeners to all inquiry buttons
+        attachInquiryEvents();
+    }
+    
+    // attach event handlers dynamically after render
+    function attachInquiryEvents() {
+        const allButtons = document.querySelectorAll('.telegram-inquiry');
+        allButtons.forEach(btn => {
+            // remove any previous listener to avoid double events
+            btn.removeEventListener('click', handleInquiryClick);
+            btn.addEventListener('click', handleInquiryClick);
+        });
+    }
+    
+    // unified click handler
+    function handleInquiryClick(event) {
+        const button = event.currentTarget;
+        const card = button.closest('.product-card');
+        if (!card) return;
+        
+        let productName = card.getAttribute('data-name');
+        let productPrice = card.getAttribute('data-price');
+        
+        // Fallback: read from DOM if data attributes missing (safety)
+        if (!productName) {
+            const titleElem = card.querySelector('.product-title');
+            if (titleElem) productName = titleElem.innerText.trim();
+        }
+        if (!productPrice) {
+            const priceElem = card.querySelector('.price-amount');
+            if (priceElem) {
+                let raw = priceElem.innerText.trim().replace('$', '');
+                productPrice = parseFloat(raw).toFixed(2);
+            } else {
+                productPrice = "0.00";
+            }
+        } else {
+            productPrice = parseFloat(productPrice).toFixed(2);
+        }
+        
+        sendTelegramInquiry(productName, productPrice);
+    }
+    
+    // Initialize store
+    renderAllProducts();
+    
+    // Optional: small console reminder for user to set telegram handle
+    if (TELEGRAM_HANDLE === "your_telegram_username") {
+        console.log("📢 REMINDER: Replace TELEGRAM_HANDLE value with your actual Telegram username (without @) in the script.");
+    }
+</script>
+</body>
+</html>
